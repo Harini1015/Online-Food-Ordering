@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAVYO - Premium Food Delivery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🍽️</span>
+                    <span class="logo-text">CRAVYO</span>
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#offers" class="nav-link">Offers</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="navbar-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for food..." id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1200&h=600&fit=crop" alt="Hero Food" class="hero-image">
+        <div class="hero-content">
+            <h1 class="hero-title">Delicious Food Delivered Fast</h1>
+            <p class="hero-subtitle">Order from the best restaurants in your area</p>
+            <button class="cta-btn" onclick="document.getElementById('categories').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Featured Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561f1b?w=400&h=300&fit=crop" alt="Burgers">
+                    <div class="category-overlay">
+                        <h3>Burgers</h3>
+                        <p>12 restaurants</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Pizza">
+                    <div class="category-overlay">
+                        <h3>Pizza</h3>
+                        <p>18 restaurants</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Sushi">
+                    <div class="category-overlay">
+                        <h3>Sushi</h3>
+                        <p>8 restaurants</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" alt="Asian">
+                    <div class="category-overlay">
+                        <h3>Asian Cuisine</h3>
+                        <p>15 restaurants</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Menu Items -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title">Popular Menu Items</h2>
+            <div class="menu-grid">
+                    <div class="card-content">
+                        <h3 class="card-title">Gourmet Beef Burger</h3>
+                        <p class="card-description">Juicy beef patty with aged cheddar, caramelized onions, and truffle sauce</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-count">(245)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹1,078</span>
+                            <button class="add-btn" onclick="addToCart('Gourmet Beef Burger', 1078)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza Item -->
+                <div class="menu-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&h=400&fit=crop" alt="Margherita Pizza">
+                        <span class="badge">Chef's Pick</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Classic Margherita Pizza</h3>
+                        <p class="card-description">Fresh mozzarella, basil, tomato sauce on thin Italian crust</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-count">(189)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹1,244</span>
+                            <button class="add-btn" onclick="addToCart('Classic Margherita Pizza', 1244)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sushi Item -->
+                <div class="menu-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=500&h=400&fit=crop" alt="Dragon Roll">
+                        <span class="badge">New</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Dragon Roll Sushi</h3>
+                        <p class="card-description">Eel, cucumber, avocado with special dragon sauce and sesame</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-count">(156)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹1,410</span>
+                            <button class="add-btn" onclick="addToCart('Dragon Roll Sushi', 1410)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasta Item -->
+                <div class="menu-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&h=400&fit=crop" alt="Carbonara Pasta">
+                        <span class="badge">Popular</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Creamy Carbonara</h3>
+                        <p class="card-description">Authentic Italian pasta with guanciale, eggs, and pecorino cheese</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-count">(278)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹1,161</span>
+                            <button class="add-btn" onclick="addToCart('Creamy Carbonara', 1161)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thai Item -->
+                <div class="menu-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1648183479328-3c4ad8cb3bb8?w=500&h=400&fit=crop" alt="Pad Thai">
+                        <span class="badge">Spicy</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Authentic Pad Thai</h3>
+                        <p class="card-description">Rice noodles, shrimp, tofu with tamarind sauce and peanuts</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐⭐</span>
+                            <span class="rating-count">(312)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹995</span>
+                            <button class="add-btn" onclick="addToCart('Authentic Pad Thai', 995)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Salad Item -->
+                <div class="menu-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&h=400&fit=crop" alt="Caesar Salad">
+                        <span class="badge">Healthy</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Gourmet Caesar Salad</h3>
+                        <p class="card-description">Crispy romaine, parmesan, croutons with homemade Caesar dressing</p>
+                        <div class="card-rating">
+                            <span class="stars">⭐⭐⭐⭐</span>
+                            <span class="rating-count">(145)</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">₹830</span>
+                            <button class="add-btn" onclick="addToCart('Gourmet Caesar Salad', 830)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers" id="offers">
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card offer-primary">
+                    <div class="offer-content">
+                        <h3>Weekend Special</h3>
+                        <p class="offer-discount">30% OFF</p>
+                        <p class="offer-text">All pizzas and burgers this weekend</p>
+                        <button class="offer-btn">Claim Offer</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561f1b?w=400&h=300&fit=crop" alt="Offer">
+                </div>
+
+                <div class="offer-card offer-secondary">
+                    <div class="offer-content">
+                        <h3>Free Delivery</h3>
+                        <p class="offer-discount">Save ₹415</p>
+                        <p class="offer-text">On orders above ₹2,075 this week</p>
+                        <button class="offer-btn">Order Now</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Offer">
+                </div>
+
+                <div class="offer-card offer-tertiary">
+                    <div class="offer-content">
+                        <h3>Loyalty Reward</h3>
+                        <p class="offer-discount">Double Points</p>
+                        <p class="offer-text">On every order this month</p>
+                        <button class="offer-btn">Learn More</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Offer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Customer">
+                        <div class="testimonial-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                    <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"CRAVYO has completely changed how I order food. The delivery is incredibly fast and the quality is always perfect. I'm ordering again today!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://i.pravatar.cc/150?img=2" alt="Customer">
+                        <div class="testimonial-info">
+                            <h4>Michael Chen</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                    <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The variety of restaurants and food options is amazing. Best app for food delivery I've used so far. Highly recommended!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="Customer">
+                        <div class="testimonial-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                    <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Excellent customer service and competitive prices. The food arrives hot and fresh every time. Love the loyalty rewards program!"</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="https://i.pravatar.cc/150?img=4" alt="Customer">
+                        <div class="testimonial-info">
+                            <h4>David Thompson</h4>
+                            <p>Verified Customer</p>
+                        </div>
+                    </div>
+                    <div class="stars-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best food delivery experience I've had. Seamless ordering process, great app, and always reliable. 5 stars!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About CRAVYO</h4>
+                    <ul>
+                        <li><a href="#"> Our Story</a></li>
+                        <li><a href="#">Join Our Team</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                        <li><a href="#">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Partners</h4>
+                    <ul>
+                        <li><a href="#">Partner with Us</a></li>
+                        <li><a href="#">Restaurant Hub</a></li>
+                        <li><a href="#">Delivery Partners</a></li>
+                        <li><a href="#">Corporate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">▶️</a>
+                    </div>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 CRAVYO. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span>₹248</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">₹248</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
